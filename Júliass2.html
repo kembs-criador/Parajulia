@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Júlia, meu amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:white;overflow-x:hidden}
+        .hero{height:100vh;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.9)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1600');background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+        .hero h1{font-family:'Great Vibes',cursive;font-size:4rem;margin-bottom:15px;color:#ffb3c7;text-shadow:0 0 20px rgba(255,179,199,.5)}
+        .hero p{max-width:700px;opacity:.9;font-size:1.1rem}
+        .btn{margin-top:25px;padding:14px 35px;border:none;border-radius:30px;background:linear-gradient(45deg,#8B1538,#c41e3a);color:white;font-size:1rem;cursor:pointer;transition:.3s;box-shadow:0 5px 20px rgba(139,21,56,.4)}
+        .sound-btn{position:fixed;bottom:20px;right:20px;z-index:999;padding:12px 18px;border-radius:50px;background:#8B1538;color:white;border:none;cursor:pointer;font-size:.9rem;box-shadow:0 4px 15px rgba(139,21,56,.4)}
+        .edit-btn{position:fixed;bottom:20px;left:20px;z-index:999;padding:12px 18px;border-radius:50px;background:#333;color:white;border:none;cursor:pointer;font-size:.9rem}
+        .edit-btn.active{background:#8B1538}
+        .section{padding:80px 20px;max-width:1100px;margin:auto}
+        .title{font-family:'Great Vibes',cursive;font-size:3rem;text-align:center;margin-bottom:40px;color:#ffb3c7}
+        .card{background:linear-gradient(145deg,#141414,#1a1a1a);padding:30px;border-radius:20px;margin-bottom:25px;border:1px solid rgba(255,179,199,.1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+        .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+        .counter-box{text-align:center;padding:25px;background:#0f0f0f;border-radius:15px;border:1px solid rgba(139,21,56,.3)}
+        .counter-label{font-size:.9rem;color:#ffb3c7;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+        .counter-value{font-size:1.8rem;font-weight:600;line-height:1.3}
+        .counter-value span{color:#8B1538}
+        .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+        .gallery-item{position:relative}
+        .gallery img{width:100%;height:300px;object-fit:cover;border-radius:15px;transition:.3s}
+        .delete-item{position:absolute;top:8px;right:8px;background:#8B1538;color:white;border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-weight:bold;line-height:28px}
+        .timeline-container{position:relative}
+        .timeline-item{padding:20px;border-left:3px solid #8B1538;margin-bottom:20px;background:#111;border-radius:0 15px 15px 0;position:relative}
+        .timeline-date{color:#ffb3c7;font-size:.9rem;margin-bottom:8px;font-weight:500}
+        .timeline-item::before{content:'❤️';position:absolute;left:-13px;top:20px;background:#0a0a0a;padding:2px}
+        .letter{line-height:2;font-size:1.1rem;white-space:pre-wrap;font-family:'Poppins',sans-serif}
+        .spotify{display:flex;justify-content:center;flex-direction:column;gap:15px}
+        .secret{text-align:center}
+        .secret input{padding:14px;border:none;border-radius:10px;width:280px;margin-top:15px;background:#1a1a1a;color:white;font-size:1rem}
+        .secret button{padding:14px 25px;margin-left:8px;background:#8B1538;color:white;border:none;border-radius:10px;cursor:pointer}
+        .reward{display:none;margin-top:25px}
+        .reward-card{background:#1a1a1a;padding:25px;border-radius:15px;margin-top:15px;border:1px solid rgba(139,21,56,.3)}
+        .painel-upload{background:#111;padding:25px;border-radius:15px;margin-bottom:30px;border:2px dashed #8B1538}
+        .painel-upload h3{margin-bottom:15px;color:#ffb3c7;font-family:'Great Vibes',cursive;font-size:1.8rem}
+        .painel-upload input,.painel-upload button{margin:5px;padding:12px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:white;width:100%}
+        .painel-upload button{background:#8B1538;border:none;cursor:pointer;font-weight:500}
+        .grupo{margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #222}
+        .video-item{margin-bottom:20px;position:relative}
+        .musica-item{position:relative}
+        .paste-area{border:2px dashed #8B1538;padding:20px;border-radius:10px;text-align:center;color:#999;min-height:60px;cursor:pointer}
+        footer{padding:80px 20px;text-align:center;font-size:1.2rem;font-family:'Great Vibes',cursive;color:#ffb3c7}
+        .hearts{position:fixed;width:100%;height:100%;pointer-events:none;top:0;left:0;overflow:hidden;z-index:1}
+        .heart{position:absolute;font-size:20px;animation:float 8s linear infinite;opacity:.6}
+        [contenteditable="true"]{outline:2px dashed #8B1538;padding:8px;border-radius:8px}
+        @keyframes float{0%{transform:translateY(100vh) rotate(0deg)}100%{transform:translateY(-10vh) rotate(360deg)}}
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <button class="sound-btn" id="btnSom" onclick="ligarSom()">🔊 Ativar som</button>
+    <button class="edit-btn" id="btnEdit" onclick="toggleEdit()">✏️ Editar Textos</button>
+
+    <section class="hero">
+        <h1 class="editable">Para Júlia, meu amor</h1>
+        <p class="editable">Desde 25/02/2026 você virou meu mundo. Esse cantinho é pra celebrar cada segundo da nossa história.</p>
+        <button class="btn" onclick="document.querySelector('.section').scrollIntoView({behavior:'smooth'})">Ver Nossa Jornada</button>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">Nossa jornada</h2>
+        
+        <div class="card">
+            <h3 style="color:#ffb3c7;margin-bottom:20px">⏳ Nossa Linha do Tempo</h3>
+            <div class="counters">
+                <div class="counter-box">
+                    <div class="counter-label">Desde que te conheci</div>
+                    <div class="counter-value" id="contadorConheceu">Carregando...</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-label">Tempo de namoro</div>
+                    <div class="counter-value" id="contadorNamoro">Carregando...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">📸 Nossos Momentos</h2>
+        <div class="painel-upload">
+            <h3>📱 Adicionar Fotos</h3>
+            <div class="grupo">
+                <button onclick="document.getElementById('inputFoto').click()" style="background:#8B1538;color:white;padding:12px;border-radius:8px;border:none;cursor:pointer;width:100%">1. ESCOLHER FOTO DO CELULAR</button>
+                <input type="file" id="inputFoto" accept="image/*" style="display:none">
+                <p style="margin-top:10px;color:#999;font-size:.9rem">Tira foto nova ou escolhe da galeria</p>
+            </div>
+            <div class="grupo">
+                <input type="text" id="linkFoto" placeholder="Cole o link da imagem aqui" style="padding:12px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:white">
+                <button onclick="addFotoLink()" style="background:#8B1538;color:white;padding:12px;margin-top:8px;border-radius:8px;border:none;cursor:pointer;width:100%;margin-left:0">Adicionar por Link</button>
+                <p style="margin-top:10px;color:#999;font-size:.9rem">3. Toque aqui e COLE a imagem</p>
+            </div>
+            <div class="paste-area" id="areaColarFoto">Ou arraste/cole a imagem aqui</div>
+        </div>
+        <div class="gallery" id="galeria">
+            <div class="gallery-item"><img src="https://via.placeholder.com/220x300?text=Foto+1" alt=""><p style="padding:10px;color:#ffb3c7;text-align:center">Biquinho no busão</p><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()">×</button></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/220x300?text=Foto+2" alt=""><p style="padding:10px;color:#ffb3c7;text-align:center">Beijo na praia</p><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()">×</button></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/220x300?text=Foto+3" alt=""><p style="padding:10px;color:#ffb3c7;text-align:center">Língua pra fora</p><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()">×</button></div>
+        </div>
+        <p style="text-align:center;margin-top:30px;color:#ffb3c7;font-family:'Great Vibes',cursive;font-size:1.5rem">Nossas melhores lembranças desde 25/02/2026 ❤️</p>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">🎥 Nossos Vídeos</h2>
+        <div class="painel-upload">
+            <h3>📹 Adicionar Vídeos</h3>
+            <div class="grupo">
+                <button onclick="document.getElementById('inputVideo').click()" style="background:#8B1538;color:white;padding:12px;border-radius:8px;border:none;cursor:pointer;width:100%">1. UPLOAD DO CELULAR</button>
+                <input type="file" id="inputVideo" accept="video/*" style="display:none">
+            </div>
+            <div class="grupo">
+                <input type="text" id="linkVideo" placeholder="Cole o link do vídeo (YouTube, Vimeo)" style="padding:12px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:white">
+                <button onclick="addVideo()" style="background:#8B1538;color:white;padding:12px;margin-top:8px;border-radius:8px;border:none;cursor:pointer;width:100%;margin-left:0">Adicionar por Link</button>
+            </div>
+        </div>
+        <div id="areaVideos"></div>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">🎵 Nossa Trilha Sonora</h2>
+        <div class="painel-upload">
+            <h3>🎶 Adicionar Músicas</h3>
+            <input type="text" id="linkMusica" placeholder="Cole o link do Spotify ou YouTube" style="padding:12px;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:white;width:100%">
+            <button onclick="addMusica()" style="background:#8B1538;color:white;padding:12px;margin-top:8px;border-radius:8px;border:none;cursor:pointer;width:100%;margin-left:0">Adicionar Música</button>
+        </div>
+        <div class="spotify" id="areaMusicas"></div>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">📖 Nossas Histórias</h2>
+        <div id="timeline">
+            <div class="card timeline-item">
+                <div class="timeline-date editable">25/02/2026</div>
+                <p class="editable">O dia que você entrou na minha vida e nunca mais saiu. Lembro do seu sorriso e soube na hora que você era especial.</p>
+                <button class="delete-item" onclick="this.parentElement.remove();salvarMidia()" style="position:relative;left:0;margin-top:10px">Remover</button>
+            </div>
+            <div class="card timeline-item">
+                <div class="timeline-date editable">05/06/2026</div>
+                <p class="editable">O "sim" mais importante - começo do nosso namoro. Melhor decisão da minha vida.</p>
+                <button class="delete-item" onclick="this.parentElement.remove();salvarMidia()" style="position:relative;left:0;margin-top:10px">Remover</button>
+            </div>
+        </div>
+        <button onclick="addHistoria()" style="background:#8B1538;color:white;padding:14px 25px;border-radius:8px;border:none;cursor:pointer;margin-top:20px;width:100%">➕ Adicionar História</button>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">💌 Uma Carta Pra Você</h2>
+        <div class="card">
+            <p class="letter editable">Júlia,
+
+Desde 25/02/2026 minha vida tem mais sentido.
+
+Em 05/06/2026 eu tive a sorte de te chamar de minha namorada.
+
+Obrigado por cada risada, cada abraço, cada "eu te amo" no meio do dia. Você transformou minha vida.
+
+Te amo desde o primeiro olhar e vou te amar pra sempre.
+
+Feliz 20 anos, minha lichiazinha ❤️
+
+Com todo amor do mundo,
+Kaio</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="title editable">🎁 Seu Presente Secreto</h2>
+        <div class="card secret">
+            <p class="editable">Tem um presente especial te esperando. Digite nosso código:</p>
+            <input type="text" id="codigo" placeholder="Digite o código">
+            <button onclick="verificar()" style="background:#8B1538;color:white;padding:14px 25px;border-radius:8px;border:none;cursor:pointer;margin-top:10px">Desbloquear</button>
+            <div class="reward" id="recompensa">
+                <div class="reward-card">
+                    <h3 style="color:#ffb3c7;margin-bottom:15px">🎀 Vale Kit de Maquiagem</h3>
+                    <p class="editable">Um kit completo do jeitinho que você ama. Vamos escolher juntos ❤️</p>
+                </div>
+                <div class="reward-card">
+                    <h3 style="color:#ffb3c7;margin-bottom:15px">✈️ Viagem Surpresa</h3>
+                    <p class="editable">Bate-volta pra um lugar especial. Só nós dois ❤️</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="editable">Desde 25/02/2026 até pra sempre ❤️</p>
+        <p class="editable">Feliz aniversário, Júlia - Kaio</p>
+    </footer>
+
+    <audio id="musica" style="display:none">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const diaQueConheceu = new Date(2026, 1, 25, 0, 0, 0);
+        const diaQueNamorou = new Date(2026, 5, 5, 0, 0, 0);
+        
+        function formatarTempo(dataInicial){
+            const agora = new Date();
+            let anos = agora.getFullYear() - dataInicial.getFullYear();
+            let meses = agora.getMonth() - dataInicial.getMonth();
+            let dias = agora.getDate() - dataInicial.getDate();
+            let horas = agora.getHours() - dataInicial.getHours();
+            let minutos = agora.getMinutes() - dataInicial.getMinutes();
+            let segundos = agora.getSeconds() - dataInicial.getSeconds();
+            
+            if(segundos < 0) { segundos += 60; minutos--; }
+            if(minutos < 0) { minutos += 60; horas--; }
+            if(horas < 0) { horas += 24; dias--; }
+            if(dias < 0) { dias += 30; meses--; }
+            if(meses < 0) { meses += 12; anos--; }
+            
+            return `${anos}a ${meses}m ${dias}d ${horas}h ${minutos}m ${segundos}s`;
+        }
+        
+        function atualizarContadores(){
+            document.getElementById("contadorConheceu").innerHTML = formatarTempo(diaQueConheceu);
+            document.getElementById("contadorNamoro").innerHTML = formatarTempo(diaQueNamorou);
+        }
+        
+        atualizarContadores();
+        setInterval(atualizarContadores, 1000);
+        
+        let modoEdicao = false;
+        function toggleEdit(){
+            modoEdicao = !modoEdicao;
+            const btnEdit = document.getElementById("btnEdit");
+            const editaveis = document.querySelectorAll(".editable");
+            
+            if(modoEdicao){
+                btnEdit.classList.add("active");
+                btnEdit.innerHTML = "💾 Salvar Textos";
+                editaveis.forEach(el => el.contentEditable = true);
+            }else{
+                btnEdit.classList.remove("active");
+                btnEdit.innerHTML = "✏️ Editar Textos";
+                editaveis.forEach((el, i) => {
+                    el.contentEditable = false;
+                    localStorage.setItem(`edit_${i}`, el.innerHTML);
+                });
+                alert("Textos salvos ❤️");
+            }
+        }
+        
+        window.addEventListener("load", () => {
+            const editaveis = document.querySelectorAll(".editable");
+            editaveis.forEach((el, i) => {
+                const salvo = localStorage.getItem(`edit_${i}`);
+                if(salvo) el.innerHTML = salvo;
+            });
+            carregarMidia();
+        });
+        
+        document.getElementById("inputFoto").addEventListener("change", function(e){
+            const file = e.target.files[0];
+            if(!file) return;
+            if(file.size > 10000000){
+                alert("Foto muito grande! Máximo 10MB");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e){
+                criarFoto(e.target.result);
+                salvarMidia();
+                alert("Foto adicionada ❤️");
+            };
+            reader.onerror = function(){
+                alert("Erro ao carregar foto. Tenta outra ou usa o link.");
+            };
+            reader.readAsDataURL(file);
+            e.target.value = "";
+        });
+        
+        function addFotoLink(){
+            const link = document.getElementById("linkFoto").value;
+            if(link) {
+                criarFoto(link);
+                salvarMidia();
+                alert("Foto adicionada ❤️");
+            }
+            document.getElementById("linkFoto").value = "";
+        }
+        
+        function criarFoto(src){
+            const galeria = document.getElementById("galeria");
+            const div = document.createElement("div");
+            div.className = "gallery-item";
+            div.innerHTML = `<img src="${src}" alt=""><p style="padding:10px;color:#ffb3c7;text-align:center;cursor:pointer" onclick="this.contentEditable=true">Legenda aqui</p><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()">×</button>`;
+            galeria.appendChild(div);
+        }
+        
+        document.getElementById("areaColarFoto").addEventListener("paste", function(e){
+            e.preventDefault();
+            const items = e.clipboardData.items;
+            for(let i=0; i<items.length; i++){
+                if(items[i].type.indexOf("image") !== -1){
+                    const blob = items[i].getAsFile();
+                    const reader = new FileReader();
+                    reader.onload = function(e){
+                        criarFoto(e.target.result);
+                        salvarMidia();
+                    };
+                    reader.readAsDataURL(blob);
+                }
+            }
+        });
+        
+        function addMusica(){
+            const link = document.getElementById("linkMusica").value;
+            if(!link) return;
+            let embed = "";
+            let height = "152";
+            if(link.includes("spotify.com/track")){
+                const id = link.split("/track/")[1]?.split("?")[0];
+                embed = `https://open.spotify.com/embed/track/${id}`;
+            }else if(link.includes("youtube.com") || link.includes("youtu.be")){
+                const id = link.includes("youtu.be")? link.split("/").pop() : link.split("v=")[1]?.split("&")[0];
+                embed = `https://www.youtube.com/embed/${id}`;
+                height = "315";
+            }
+            if(embed){
+                const area = document.getElementById("areaMusicas");
+                const div = document.createElement("div");
+                div.className = "musica-item";
+                div.innerHTML = `<iframe src="${embed}" width="100%" height="${height}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()" style="position:relative;left:0;top:0">×</button>`;
+                area.appendChild(div);
+                salvarMidia();
+            }
+            document.getElementById("linkMusica").value = "";
+        }
+        
+        function addVideo(){
+            const link = document.getElementById("linkVideo").value;
+            if(!link) return;
+            let embed = "";
+            if(link.includes("youtube.com") || link.includes("youtu.be")){
+                const id = link.includes("youtu.be")? link.split("/").pop() : link.split("v=")[1]?.split("&")[0];
+                embed = `https://www.youtube.com/embed/${id}`;
+            }
+            if(embed){
+                const area = document.getElementById("areaVideos");
+                const div = document.createElement("div");
+                div.className = "video-item";
+                div.innerHTML = `<iframe src="${embed}" width="100%" height="315" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()" style="position:relative;left:0;top:0">×</button>`;
+                area.appendChild(div);
+                salvarMidia();
+            }
+            document.getElementById("linkVideo").value = "";
+        }
+        
+        function addHistoria(){
+            const timeline = document.getElementById("timeline");
+            const div = document.createElement("div");
+            div.className = "card timeline-item";
+            div.innerHTML = `<div class="timeline-date editable">00/00/0000</div><p class="editable">Escreva aqui um momento especial de vocês...</p><button class="delete-item" onclick="this.parentElement.remove();salvarMidia()" style="position:relative;left:0;margin-top:10px">Remover</button>`;
+            timeline.appendChild(div);
+            if(modoEdicao){
+                div.querySelectorAll('.editable').forEach(el => el.contentEditable = true);
+            }
+            salvarMidia();
+        }
+        
+        function salvarMidia(){
+            localStorage.setItem("fotos", document.getElementById("galeria").innerHTML);
+            localStorage.setItem("videos", document.getElementById("areaVideos").innerHTML);
+            localStorage.setItem("musicas", document.getElementById("areaMusicas").innerHTML);
+            localStorage.setItem("timeline", document.getElementById("timeline").innerHTML);
+        }
+        
+        function carregarMidia(){
+            const fotos = localStorage.getItem("fotos");
+            const videos = localStorage.getItem("videos");
+            const musicas = localStorage.getItem("musicas");
+            const timeline = localStorage.getItem("timeline");
+            if(fotos && fotos.trim()!== "") document.getElementById("galeria").innerHTML = fotos;
+            if(videos && videos.trim()!== "") document.getElementById("areaVideos").innerHTML = videos;
+            if(musicas && musicas.trim()!== "") document.getElementById("areaMusicas").innerHTML = musicas;
+            if(timeline && timeline.trim()!== "") document.getElementById("timeline").innerHTML = timeline;
+        }
+        
+        function criarCoracao(){
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML="❤️";
+            heart.style.left = Math.random()*100+"vw";
+            heart.style.fontSize = (Math.random()*20+15)+"px";
+            document.getElementById("hearts").appendChild(heart);
+            setTimeout(()=>{heart.remove()},8000);
+        }
+        
+        const intervaloCoracao = window.innerWidth > 768 ? 300 : 600;
+        setInterval(criarCoracao, intervaloCoracao);
+        
+        const musica = document.getElementById("musica");
+        const btnSom = document.getElementById("btnSom");
+        
+        function ligarSom(){
+            musica.muted = false;
+            musica.play();
+            btnSom.style.display = "none";
+        }
+        
+        function verificar(){
+            const codigo = document.getElementById("codigo").value.toUpperCase();
+            if(codigo === "LICHIAZINHAFAZ20"){
+                document.getElementById("recompensa").style.display="block";
+            }else{
+                alert("Código incorreto, amor ❤️");
+            }
+        }
+        
+        window.addEventListener("load", carregarMidia);
+    </script>
+</body>
+</html>
